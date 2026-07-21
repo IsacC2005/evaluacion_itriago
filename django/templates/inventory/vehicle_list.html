@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Vehículos{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h1>Vehículos</h1>
+  <div class="actions">
+    <a class="btn btn-ghost" href="{% url 'vehicle_export_pdf' %}?{{ request.GET.urlencode }}">⬇ Exportar PDF</a>
+    <a class="btn btn-primary" href="{% url 'vehicle_create' %}">+ Nuevo vehículo</a>
+  </div>
+</div>
+
+<form method="get" class="card" style="margin-bottom:22px">
+  <div class="filters">
+    <div><label>Buscar</label>{{ filter_form.search }}</div>
+    <div><label>Categoría</label>{{ filter_form.category }}</div>
+    <div><label>Estado</label>{{ filter_form.status }}</div>
+    <div><label>Año desde</label>{{ filter_form.year_min }}</div>
+    <div><label>Año hasta</label>{{ filter_form.year_max }}</div>
+    <div class="actions">
+      <button class="btn btn-primary">Filtrar</button>
+      <a class="btn btn-ghost" href="{% url 'vehicle_list' %}">Limpiar</a>
+    </div>
+  </div>
+</form>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr><th>Marca</th><th>Modelo</th><th>Año</th><th>Patente</th><th>Categoría</th><th>Precio</th><th>Estado</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for v in vehicles %}
+      <tr>
+        <td>{{ v.brand }}</td>
+        <td>{{ v.model }}</td>
+        <td>{{ v.year }}</td>
+        <td>{{ v.license_plate }}</td>
+        <td>{{ v.category.name }}</td>
+        <td>$ {{ v.price }}</td>
+        <td><span class="badge {{ v.status }}">{{ v.get_status_display }}</span></td>
+        <td class="actions">
+          <a class="btn btn-ghost btn-sm" href="{% url 'vehicle_edit' v.pk %}">Editar</a>
+          <a class="btn btn-danger btn-sm" href="{% url 'vehicle_delete' v.pk %}">Eliminar</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="8"><div class="empty">No hay vehículos que coincidan con los filtros.</div></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

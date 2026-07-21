@@ -1,0 +1,29 @@
+@component('components/layout', { title: 'Categorías' })
+<div class="head">
+  <h1>Categorías</h1>
+  <a class="btn btn-primary" href="{{ route('categories.create') }}">+ Nueva categoría</a>
+</div>
+<div class="card">
+  <table>
+    <thead><tr><th>Nombre</th><th>Descripción</th><th>Vehículos</th><th></th></tr></thead>
+    <tbody>
+      @each(c in categories)
+      <tr>
+        <td>{{ c.name }}</td>
+        <td>{{ c.description || '—' }}</td>
+        <td>{{ c.$extras.vehicles_count }}</td>
+        <td class="actions">
+          <a class="btn btn-ghost btn-sm" href="{{ route('categories.edit', { id: c.id }) }}">Editar</a>
+          <form method="post" action="{{ route('categories.destroy', { id: c.id }) }}" onsubmit="return confirm('¿Eliminar categoría?')">
+            {{ csrfField() }}
+            <button class="btn btn-danger btn-sm">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      @else
+      <tr><td colspan="4"><div class="empty">Aún no hay categorías.</div></td></tr>
+      @end
+    </tbody>
+  </table>
+</div>
+@end

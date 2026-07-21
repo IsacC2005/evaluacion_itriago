@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Inventario{% endblock %} · Django</title>
+  <style>
+    :root{--bg:#0f172a;--panel:#1e293b;--panel2:#334155;--accent:#10b981;--accent2:#059669;--text:#e2e8f0;--muted:#94a3b8;--border:#334155;--danger:#ef4444;}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
+    a{color:inherit;text-decoration:none}
+    .sidebar{width:240px;background:var(--panel);border-right:1px solid var(--border);padding:24px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+    .brand{font-size:20px;font-weight:700;color:var(--accent);margin-bottom:24px;display:flex;align-items:center;gap:8px}
+    .nav-link{padding:11px 14px;border-radius:10px;color:var(--muted);font-weight:500;transition:.15s}
+    .nav-link:hover{background:var(--panel2);color:var(--text)}
+    .nav-link.active{background:var(--accent);color:#04241a}
+    .sidebar .foot{margin-top:auto;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:16px}
+    .main{flex:1;padding:32px 40px;overflow-x:auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+    h1{font-size:26px;font-weight:700}
+    .btn{display:inline-block;padding:10px 18px;border-radius:10px;font-weight:600;cursor:pointer;border:none;font-size:14px;transition:.15s}
+    .btn-primary{background:var(--accent);color:#04241a}
+    .btn-primary:hover{background:var(--accent2)}
+    .btn-ghost{background:var(--panel2);color:var(--text)}
+    .btn-danger{background:var(--danger);color:#fff}
+    .btn-sm{padding:6px 12px;font-size:13px}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);font-size:14px}
+    th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:12px;letter-spacing:.5px}
+    tr:hover td{background:rgba(16,185,129,.05)}
+    .badge{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+    .badge.available{background:rgba(16,185,129,.15);color:#34d399}
+    .badge.maintenance{background:rgba(245,158,11,.15);color:#fbbf24}
+    .badge.sold{background:rgba(148,163,184,.15);color:#cbd5e1}
+    .input,select,textarea{width:100%;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px}
+    .input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+    label{display:block;margin-bottom:6px;font-size:13px;color:var(--muted);font-weight:500}
+    .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;align-items:end;margin-bottom:22px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .form-grid .full{grid-column:1/-1}
+    .msg{padding:12px 16px;border-radius:10px;margin-bottom:16px;font-size:14px}
+    .msg.success{background:rgba(16,185,129,.15);color:#34d399}
+    .msg.error{background:rgba(239,68,68,.15);color:#f87171}
+    .actions{display:flex;gap:8px}
+    .empty{text-align:center;padding:48px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  {% if user.is_authenticated %}
+  <aside class="sidebar">
+    <div class="brand">🚗 InvenDjango</div>
+    <a class="nav-link {% if request.resolver_match.url_name in 'vehicle_list vehicle_create vehicle_edit' %}active{% endif %}" href="{% url 'vehicle_list' %}">Vehículos</a>
+    <a class="nav-link {% if request.resolver_match.url_name in 'category_list category_create category_edit' %}active{% endif %}" href="{% url 'category_list' %}">Categorías</a>
+    <div class="foot">
+      {{ user.email }}
+      <form method="post" action="{% url 'logout' %}" style="margin-top:10px">{% csrf_token %}
+        <button class="btn btn-ghost btn-sm" style="width:100%">Cerrar sesión</button>
+      </form>
+    </div>
+  </aside>
+  {% endif %}
+  <main class="main">
+    {% if messages %}
+      {% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

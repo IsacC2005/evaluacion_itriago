@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Ingresar{% endblock %}
+{% block content %}
+<div style="max-width:400px;margin:8vh auto">
+  <div class="brand" style="font-size:26px;justify-content:center;margin-bottom:8px">🚗 InvenDjango</div>
+  <p style="text-align:center;color:var(--muted);margin-bottom:24px">Sistema de inventario de vehículos</p>
+  <div class="card">
+    {% if form.errors %}<div class="msg error">Credenciales inválidas.</div>{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <div style="margin-bottom:16px">
+        <label>Email</label>
+        <input class="input" type="text" name="username" placeholder="admin@admin.com" required autofocus>
+      </div>
+      <div style="margin-bottom:20px">
+        <label>Contraseña</label>
+        <input class="input" type="password" name="password" placeholder="password" required>
+      </div>
+      <button class="btn btn-primary" style="width:100%">Ingresar</button>
+    </form>
+    <p style="margin-top:16px;font-size:13px;color:var(--muted);text-align:center">
+      Demo: admin@admin.com / password
+    </p>
+  </div>
+</div>
+{% endblock %}

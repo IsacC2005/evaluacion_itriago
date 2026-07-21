@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{% if is_edit %}Editar{% else %}Nuevo{% endif %} vehículo{% endblock %}
+{% block content %}
+<div class="topbar"><h1>{% if is_edit %}Editar vehículo{% else %}Nuevo vehículo{% endif %}</h1></div>
+<div class="card" style="max-width:720px">
+  <form method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="msg error">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="form-grid">
+      <div class="full"><label>Categoría</label>{{ form.category }}{{ form.category.errors }}</div>
+      <div><label>Marca</label>{{ form.brand }}{{ form.brand.errors }}</div>
+      <div><label>Modelo</label>{{ form.model }}{{ form.model.errors }}</div>
+      <div><label>Año</label>{{ form.year }}{{ form.year.errors }}</div>
+      <div><label>Patente</label>{{ form.license_plate }}{{ form.license_plate.errors }}</div>
+      <div><label>Color</label>{{ form.color }}{{ form.color.errors }}</div>
+      <div><label>Precio</label>{{ form.price }}{{ form.price.errors }}</div>
+      <div class="full"><label>Estado</label>{{ form.status }}{{ form.status.errors }}</div>
+    </div>
+    <div class="actions" style="margin-top:22px">
+      <button class="btn btn-primary">Guardar</button>
+      <a class="btn btn-ghost" href="{% url 'vehicle_list' %}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

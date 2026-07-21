@@ -1,0 +1,20 @@
+@component('components/layout', { title: category ? 'Editar categoría' : 'Nueva categoría' })
+<div class="head"><h1>{{ category ? 'Editar categoría' : 'Nueva categoría' }}</h1></div>
+<div class="card" style="max-width:560px">
+  <form method="post" action="{{ category ? route('categories.update', { id: category.id }) : route('categories.store') }}">
+    {{ csrfField() }}
+    <div style="margin-bottom:16px">
+      <label>Nombre</label>
+      <input name="name" value="{{ category ? category.name : '' }}" required />
+    </div>
+    <div style="margin-bottom:16px">
+      <label>Descripción</label>
+      <textarea name="description" rows="3">{{ category ? (category.description || '') : '' }}</textarea>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary">Guardar</button>
+      <a class="btn btn-ghost" href="{{ route('categories.index') }}">Cancelar</a>
+    </div>
+  </form>
+</div>
+@end
